@@ -25,7 +25,7 @@ export type Prospect = {
   areas: string[];
 };
 
-export const SAMPLE_NAME = "Cleaning Service USA";
+export const SAMPLE_NAME = "Your Cleaning Co.";
 // 555-0100 to 555-0199 are reserved for fictional use, so the sample number reaches no one.
 const SAMPLE_PHONE_DIGITS = "5555550123";
 

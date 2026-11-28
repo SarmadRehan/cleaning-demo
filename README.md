@@ -13,7 +13,7 @@ Add any of these settings to the link. Anything missing falls back to the sample
 
 | Setting | Example | Without it |
 | --- | --- | --- |
-| `name` | `name=Sparkle+%26+Shine+Cleaning` | "Cleaning Service USA" |
+| `name` | `name=Sparkle+%26+Shine+Cleaning` | "Your Cleaning Co." |
 | `city` | `city=Austin` | "your area", and a drawn map instead of Google Maps |
 | `state` | `state=TX` (two-letter code) | city shown alone |
 | `phone` | `phone=512-555-0100` (any US format) | (555) 555-0123, a reserved fictional number |
@@ -101,7 +101,7 @@ no attribution required). Each was checked as "Free" on its own page (not Unspla
   `useSyncExternalStore` (sample values on the server, parsed values on the client, so there's no
   hydration mismatch). It sets the brand CSS variables on `<html>` and renders the `<title>`.
 - An inline script in `<head>` hides the page only when the link carries settings, until they are
-  applied (2.5s fallback). That way a prospect never sees "Cleaning Service USA" flash before their own
+  applied (2.5s fallback). That way a prospect never sees "Your Cleaning Co." flash before their own
   name. The script is a fixed string; nothing from the URL is ever inserted into HTML.
 
 ## Project layout

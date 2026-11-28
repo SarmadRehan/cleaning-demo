@@ -6,6 +6,7 @@ import { brandTokens, contrastRatio, DEFAULT_BRAND, hexToRgb, usableBrand } from
 import { DEFAULT_PROSPECT, parseProspect, placeLabel } from "../src/lib/prospect";
 
 test("no settings gives the sample prospect", () => {
+  assert.equal(DEFAULT_PROSPECT.name, "Cleaning Service USA");
   assert.deepEqual(parseProspect(""), DEFAULT_PROSPECT);
   assert.equal(DEFAULT_PROSPECT.phone, "(555) 555-0123");
 });

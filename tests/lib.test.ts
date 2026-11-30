@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 
 import { brandTokens, contrastRatio, DEFAULT_BRAND, hexToRgb, usableBrand } from "../src/lib/color";
-import { DEFAULT_PROSPECT, parseProspect, placeLabel } from "../src/lib/prospect";
+import { DEFAULT_PROSPECT, parseProspect, PHONE_INPUT_PATTERN, placeLabel } from "../src/lib/prospect";
 
 test("no settings gives the sample prospect", () => {
   assert.deepEqual(parseProspect(""), DEFAULT_PROSPECT);
@@ -74,4 +74,14 @@ test("globals.css defaults match brandTokens(DEFAULT_BRAND)", () => {
     tint: "#c3e2e3",
     deep: "#0d323f",
   });
+});
+
+test("the phone field's pattern compiles as browsers compile it, and rejects non-numbers", () => {
+  const pattern = new RegExp(`^(?:${PHONE_INPUT_PATTERN})$`, "v");
+  for (const valid of ["(555) 555-0142", "555-555-0142", "+1 555.555.0142", "5555550142"]) {
+    assert.ok(pattern.test(valid), valid);
+  }
+  for (const invalid of ["abc", "not a phone", "123", "555-555-0142 ext 9"]) {
+    assert.ok(!pattern.test(invalid), invalid);
+  }
 });

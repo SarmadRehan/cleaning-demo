@@ -3,6 +3,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 
 import { quoteOptions } from "@/data/site";
+import { PHONE_INPUT_PATTERN } from "@/lib/prospect";
 
 import { PhoneLink, useProspect } from "./ProspectProvider";
 import { QUOTE_TYPE_EVENT, type QuoteType } from "./QuoteLink";
@@ -346,7 +347,7 @@ export function QuoteForm() {
                   type="tel"
                   required
                   autoComplete="tel"
-                  pattern="[0-9()+\-. ]{10,20}"
+                  pattern={PHONE_INPUT_PATTERN}
                   title="A phone number with area code"
                   className={fieldClass}
                   placeholder="(555) 555-0100"

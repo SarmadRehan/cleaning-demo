@@ -69,6 +69,12 @@ export function parsePhoneDigits(value: string | null): string | null {
   return /^[2-9]\d{2}[2-9]\d{6}$/.test(digits) ? digits : null;
 }
 
+/**
+ * `pattern` for the quote form's phone field. Browsers compile it with the regex `v` flag, where
+ * parentheses inside [...] must be escaped; they silently ignore a pattern that doesn't compile.
+ */
+export const PHONE_INPUT_PATTERN = String.raw`[0-9+\(\)\-. ]{10,20}`;
+
 export function formatPhone(digits: string): string {
   return `(${digits.slice(0, 3)}) ${digits.slice(3, 6)}-${digits.slice(6)}`;
 }

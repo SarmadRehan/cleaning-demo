@@ -53,7 +53,7 @@ export function cleanText(value: string | null, maxLength: number): string | nul
   if (value == null) return null;
   const cleaned = value
     // Control characters (incl. newlines and bidi overrides) have no place in a name or city.
-    .replace(/[\u0000-\u001f\u007f-\u009f‎‏‪-‮⁦-⁩]/g, " ")
+    .replace(/[\u0000-\u001f\u007f-\u009f\u200e\u200f\u202a-\u202e\u2066-\u2069]/g, " ")
     .replace(/\s+/g, " ")
     .trim();
   if (!cleaned) return null;
